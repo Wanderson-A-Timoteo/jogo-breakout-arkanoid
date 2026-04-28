@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Breakout</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Contêiner principal do jogo -->
+    <div id="gameContainer">
+        <h1>NEON BREAKOUT</h1>
+        <!-- Interface do usuário (UI) -->
+        <div id="ui">
+            <span>PONTOS: <strong id="score">0</strong></span>
+            <span>NÍVEL: <strong id="level">1</strong></span>
+            <span>VIDAS: <strong id="lives">3</strong></span>
+        </div>
+        <!-- Onde o jogo é renderizado -->
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+        <!-- Logo adicionada aqui -->
+        <img src="logo-senac.webp" alt="Logo Senac" id="gameLogo">
+
+        <!-- Tela de Início -->
+        <div id="startScreen" class="modal">
+            <div class="modal-content">
+                <h2>NEON BREAKOUT</h2>
+                <p>Use o mouse ou as setas para mover. Clique ou use a barra de espaço para lançar.</p>
+                <div class="button-group">
+                    <button id="startButton">Iniciar Jogo</button>
+                    <button id="rankingButton">Ranking</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela para Salvar Pontuação -->
+        <div id="saveScoreScreen" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h2>FIM DE JOGO</h2>
+                <p>Sua pontuação final foi: <span id="finalScore">0</span></p>
+                <input type="text" id="playerNameInput" placeholder="DIGITE SEU NOME" maxlength="10">
+                <button id="saveScoreButton">Salvar Pontuação</button>
+            </div>
+        </div>
+
+        <!-- Tela de Ranking -->
+        <div id="rankingScreen" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h2>RANKING</h2>
+                <ol id="rankingList"></ol>
+                <button id="closeRankingButton">Voltar</button>
+            </div>
+        </div>
+
+        <!-- Tela de Nível Concluído -->
+        <div id="levelCompleteScreen" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h2>NÍVEL CONCLUÍDO!</h2>
+                <button id="nextLevelButton">Próximo Nível</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script do jogo -->
+    <script src="script.js"></script>
+</body>
+
+</html>
